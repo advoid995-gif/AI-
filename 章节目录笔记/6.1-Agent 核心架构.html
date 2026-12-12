@@ -32,17 +32,17 @@ main{max-width:1180px}.page-head{max-width:900px}.page-head .context{display:non
 <p class="callout"><b>这里的“自主”：</b>沿目标与规则推进，具体步骤可按反馈调整。若每个分支都提前写死，主要是预设流程在控制；不等于原文强调的自主决策。</p>
 <p class="note">这张能力演进图回答“增加了什么”，不是四大组件的架构图，也不要求先装 Skill 才能成为 Agent。<a href="https://ecnz1eq1tqym.feishu.cn/wiki/D5PQwKiGziiE6Jk6b6ycmIrEnpf" target="_blank" rel="noopener">原文第一张白板：LLM → Tool → Skill → Agent ↗</a></p>
 </div></section>
-<section class="block blue" id="roles"><header class="block-head"><small>02 / 核心：四大组件</small><h2 id="components">让它完成任务，需要四种能力配合</h2><p>LLM 负责推理与决策；Tools 连接真实动作；Planning 组织任务；Memory 保持上下文。</p></header><div class="content">
+<section class="block blue" id="roles"><header class="block-head"><small>02 / 核心：四大组件</small><h2 id="components">让它完成任务，需要四种能力配合</h2><p>LLM 负责推理与决策；Tools 连接真实动作；Planning 组织与控制任务执行；Memory 保持上下文。</p></header><div class="content">
 <figure class="component-map"><figcaption><b>四大组件的协作关系</b><span>Planning 与 Memory 是共同支持，不是先后阶段。</span></figcaption>
-<div class="support-pair"><div class="component planning" id="planning"><h3>Planning <small>规划</small></h3><p class="job">把目标变成可执行的子任务。</p><p>确定顺序与依赖，并按新结果修订计划。</p><div class="component-case">退款任务：先查订单 → 再核对规则 → 给出方案。</div></div><div class="component memory" id="memory"><h3>Memory <small>记忆</small></h3><p class="job">让当前决策接得上此前信息。</p><p>保存与提供对话、任务进度，以及相关的长期事实或经验。</p><div class="component-case">记住用户给过的订单号，以及已经查过的结果。</div></div></div>
-<div class="input-joins"><span>↓ 提供子任务与当前计划</span><span>↓ 提供历史、进度与相关经验</span></div>
+<div class="support-pair"><div class="component planning" id="planning"><h3>Planning <small>规划</small></h3><p class="job">组织与控制任务执行。</p><ul><li><b>拆任务：</b>把目标拆成可执行的子任务。</li><li><b>排依赖：</b>确定先后顺序与可并行的步骤。</li><li><b>调计划：</b>根据执行结果补查、重试或换路径。</li><li><b>判结束：</b>核对目标是否达成，决定继续或结束。</li></ul><div class="component-case">退款任务：先查订单 → 再核对规则；缺规则就补查，证据齐全后给出方案。</div></div><div class="component memory" id="memory"><h3>Memory <small>记忆</small></h3><p class="job">让当前决策接得上此前信息。</p><p>保存与提供对话、任务进度，以及相关的长期事实或经验。</p><div class="component-case">记住用户给过的订单号，以及已经查过的结果。</div></div></div>
+<div class="input-joins"><span>↓ 提供步骤、依赖与完成标准</span><span>↓ 提供历史、进度与相关经验</span></div>
 <div class="component llm"><h3>LLM <small>推理与决策</small></h3><p class="job">结合目标、计划、记忆和最新结果，决定下一步。</p><p>输出工具调用意图与参数，或生成回答、提出澄清。</p><div class="component-case">订单状态已查到，但规则还缺失 → 决定查询退款规则。</div></div>
 <div class="tool-exchange"><span><b>↓ 请求执行</b>工具名 + 参数</span><span><b>↑ 返回反馈</b>真实结果或错误</span></div>
 <div class="component tools"><h3>Tools <small>工具</small></h3><p class="job">让系统查数据、访问文件、调用 API 或执行代码。</p><p>应用接收并校验调用，再执行真实函数，把结果返回给 LLM。</p><div class="component-case">订单查询接口返回实际状态，规则检索返回可核对的条款。</div></div>
-<div class="state-update"><b>工具反馈交回 LLM，应用同步维护任务状态：</b><div class="feedback-targets"><a href="#planning">↺ 回到 Planning<br><span>需要时修订子任务与顺序</span></a><a href="#memory">↺ 回到 Memory<br><span>保存本轮结果与任务进度</span></a></div><p>更新后的计划与状态再次支持 LLM，形成下一轮决策。</p></div>
+<div class="state-update"><b>工具反馈交回 LLM，应用同步维护任务状态：</b><div class="feedback-targets"><a href="#planning">↺ 回到 Planning<br><span>根据结果调整计划、核对完成条件</span></a><a href="#memory">↺ 回到 Memory<br><span>保存本轮结果与任务进度</span></a></div><p>更新后的计划与状态再次支持 LLM，形成下一轮决策。</p></div>
 </figure>
 <p class="callout"><b>分清两个问题：</b>Tool → Skill → Agent 讲能力如何组织；LLM + Tools + Planning + Memory 讲 Agent 靠什么运行。<b>Skill 不替代 Planning 或 Memory。</b></p>
-<details><summary>Planning 和 LLM，都在思考，区别是什么？</summary><div><p><b>LLM 是推理能力来源：</b>理解信息，生成判断和行动意图。</p><p><b>Planning 是任务组织职责：</b>拆子任务、排顺序、管理依赖、调整计划。它可以由同一个 LLM 完成，也可以结合程序维护；不要求额外训练一个规划网络。</p><p>原文接着在 6.2 展开 ReAct、Plan-and-Execute、Reflexion 等组织方式。本节先理解职责，不把规划限定为“一开始就写好全部步骤”。</p></div></details>
+<details><summary>Planning 和 LLM，都在思考，区别是什么？</summary><div><p><b>LLM 是推理能力来源：</b>理解信息，生成判断和行动意图。</p><p><b>Planning 是任务执行的组织与控制职责：</b>拆子任务、管理依赖、根据结果调整计划，并判断是否达到结束条件。具体判断可由 LLM 完成，程序也可维护依赖、校验完成条件并执行停止规则；不要求有独立的规划模型。</p><p>这里“调整”的是计划与执行路径；数据的具体处理由 LLM 或 Tools 完成。Planning 可以边执行边规划，不必一开始列好全部步骤。6.2 再展开 ReAct、Plan-and-Execute、Reflexion 等组织方式。</p></div></details>
 <details><summary>Memory 是模型自己永久记住了吗？</summary><div><p>在通常的 API 调用中，应用需要保存并重新提供相关信息；此前对话不会自动成为模型的永久记忆。</p><p><b>任务内状态：</b>订单号、已经完成的查询、未解决问题。<b>跨会话记忆：</b>后续仍有用的偏好、事实和经验，需要持久存储并按需加载。</p><p>这里的四项是原文的职责模型，不要求四个独立服务或模型；简单 Agent 也可能没有独立规划器或长期记忆。</p></div></details>
 </div></section>
 <section class="block sand" id="loop"><header class="block-head"><small>03 / 四大组件运行起来</small><h2>OTA：观察 → 思考 → 行动 → 再观察</h2><p>自主性体现在：每轮用真实结果判断下一步，而不是只输出一份计划。</p></header><div class="content">
